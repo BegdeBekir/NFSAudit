@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nfsaudit"
+version = "1.0.0"
+description = "Audit NFS servers and the ONC RPC services around them: every registered RPC program, the export list and who may mount what, then — for each export this host can mount — what is visible (sensitive names flagged), whether root is squashed, whether any uid can write, and whether a system folder is exported; plus NIS and legacy RPC daemons. Pure Python, read-only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "nfs", "showmount", "root-squash", "rpcbind", "nis", "onc-rpc"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/NFSAudit"
+Issues = "https://github.com/BegdeBekir/NFSAudit/issues"
+
+[project.scripts]
+nfsaudit = "nfsaudit.cli:main"
+
+[tool.setuptools]
+packages = ["nfsaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
