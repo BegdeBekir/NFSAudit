@@ -86,7 +86,24 @@ def test_portmapper_and_exports():
 
 # --- end to end ---------------------------------------------------------------------------------------------------------
 
+def can_bind_privileged() -> bool:
+    import socket as _s
+    for port in range(600, 1024):
+        t = _s.socket()
+        try:
+            t.bind(("127.0.0.1", port))
+            return True
+        except OSError:
+            continue
+        finally:
+            t.close()
+    return False
+
+
 def test_full_audit():
+    if not can_bind_privileged():
+        import pytest
+        pytest.skip("needs a source port < 1024 (root on Linux); the unprivileged case is test_secure_export_from_unprivileged_port")
     srv = start(extra_programs=[(100004, 2), (100002, 2)])
     try:
         res = cli.audit("127.0.0.1", args(srv))
