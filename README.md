@@ -4,6 +4,10 @@
 
 **Audit NFS servers and the ONC RPC services around them: every registered RPC program, the export list and who may mount what, then — for each export this host can mount — what is visible (sensitive names flagged), whether root is squashed, whether any uid can write, and whether a system folder is exported; plus NIS and legacy RPC daemons. Pure Python, read-only.**
 
+![NFSAudit — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 Servers without mountd (NFSv4-only) are browsed through the NFSv4 pseudo-root (COMPOUND PUTROOTFH / LOOKUP / READDIR
 with AUTH_SYS as nobody, then as root): readable exports, world-writable roots and sensitive names are reported as for
 NFSv3. The portmapper is asked over UDP when 111/tcp does not connect.

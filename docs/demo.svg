@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1098" height="348" viewBox="0 0 1098 348" role="img" aria-label="nfsaudit — network lab (Samba AD + services)">
+<rect width="1098" height="348" rx="10" fill="#0d1117"/>
+<rect width="1098" height="30" rx="10" fill="#161b22"/><rect y="20" width="1098" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="549" y="19" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">nfsaudit — network lab (Samba AD + services)</text>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve" style="white-space:pre">
+<text x="20" y="62"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#e6edf3">nfsaudit --from scan.json</tspan></text>
+<text x="20" y="89"><tspan fill="#79c0ff" font-weight="bold">HOST        EXPORTS  MOUNTABLE              NO ROOT SQUASH  WORLD WRITABLE   SENSITIVE  RPC PROGRAMS</tspan></text>
+<text x="20" y="107"><tspan fill="#484f58">----------  -------  ---------------------  --------------  ---------------  ---------  ----------------------------------------------</tspan></text>
+<text x="20" y="125"><tspan fill="#c9d1d9">10.77.0.20  3        /srv/nfs/public /home  /home           /srv/nfs/public  4          mountd, nfs, portmapper, rusersd, ypserv (NIS)</tspan></text>
+<text x="20" y="161"><tspan fill="#79c0ff" font-weight="bold">SEVERITY  TARGET           FINDING</tspan></text>
+<text x="20" y="179"><tspan fill="#484f58">--------  ---------------  ---------------------------------------------------------------</tspan></text>
+<text x="20" y="197"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.20:2049  NFS export /srv/nfs/public mountable (everyone)</tspan></text>
+<text x="20" y="215"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.20:2049  NFS export /srv/nfs/public writable by any uid</tspan></text>
+<text x="20" y="233"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.20:2049  Sensitive files on NFS export /srv/nfs/public</tspan></text>
+<text x="20" y="251"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.20:2049  NFS export /home mountable (restricted list includes this host)</tspan></text>
+<text x="20" y="269"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.20:2049  NFS export /home without root_squash</tspan></text>
+<text x="20" y="287"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.20:2049  Sensitive files on NFS export /home</tspan></text>
+<text x="20" y="305"><tspan fill="#f5d547" font-weight="bold">MEDIUM</tspan><tspan fill="#c9d1d9">    10.77.0.20:111   NIS (ypserv) registered</tspan></text>
+<text x="20" y="323"><tspan fill="#5dade2" font-weight="bold">LOW</tspan><tspan fill="#c9d1d9">       10.77.0.20:111   Legacy RPC services registered: rusersd</tspan></text>
+</g>
+</svg>
